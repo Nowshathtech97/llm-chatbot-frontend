@@ -5,12 +5,14 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Plus,
+  Receipt,
   Search,
   Settings as SettingsIcon,
   X,
 } from 'lucide-react';
 
-import { APP_NAME } from '../utils/constants';
+import { APP_NAME, ACCOUNT_TYPE_META, ACCOUNT_TYPES } from '../utils/constants';
+import { useFinancialProfile } from '../context/FinancialProfileContext';
 import ConversationItem from './ConversationItem';
 import Logo from './Logo';
 import { Spinner } from './LoadingIndicator';
@@ -20,11 +22,26 @@ const CREDIT_PERCENT = 70;
 const RING_RADIUS = 18;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
-const NAV_ITEMS = [
-  { to: '/', label: 'Dashboard', icon: Home, end: true },
+// Shared navigation shown to every account type. Account-specific entries are
+// added per account type below as their pages ship.
+const COMMON_NAV_ITEMS = [
+  { to: '/transactions', label: 'Transactions', icon: Receipt, end: false },
   { to: '/chat', label: 'Chat', icon: MessageSquare, end: false },
   { to: '/settings', label: 'Settings', icon: SettingsIcon, end: false },
 ];
+
+const NAV_BY_TYPE = {
+  [ACCOUNT_TYPES.PERSONAL]: [
+    { to: '/', label: 'Dashboard', icon: Home, end: true },
+    ...COMMON_NAV_ITEMS,
+  ],
+  [ACCOUNT_TYPES.BUSINESS]: [
+    { to: '/', label: 'Business Dashboard', icon: Home, end: true },
+    ...COMMON_NAV_ITEMS,
+  ],
+};
+
+const DEFAULT_NAV_ITEMS = NAV_BY_TYPE[ACCOUNT_TYPES.PERSONAL];
 
 function CreditsCard() {
   const dash = (CREDIT_PERCENT / 100) * RING_CIRCUMFERENCE;
@@ -91,6 +108,10 @@ export default function Sidebar({
   const showError = !loading && error && conversations.length === 0;
   const showEmpty = !loading && !error && conversations.length === 0;
 
+  const { accountType } = useFinancialProfile();
+  const navItems = NAV_BY_TYPE[accountType] || DEFAULT_NAV_ITEMS;
+  const accountMeta = accountType ? ACCOUNT_TYPE_META[accountType] : null;
+
   return (
     <>
       <button
@@ -128,8 +149,15 @@ export default function Sidebar({
           </button>
         </div>
 
+        {accountMeta ? (
+          <div className="account-chip" title={`${accountMeta.label} account`}>
+            <span className="account-chip-dot" aria-hidden="true" />
+            <span className="account-chip-label">{accountMeta.label}</span>
+          </div>
+        ) : null}
+
         <nav className="sidebar-nav" aria-label="Primary">
-          {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
+          {navItems.map(({ to, label, icon: Icon, end }) => (
             <NavLink
               key={to}
               to={to}

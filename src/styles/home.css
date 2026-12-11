@@ -201,6 +201,95 @@
 
 /* -------- Grid layout -------- */
 
+.home-cards {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+
+/* Account facts (real profile data) */
+.account-facts {
+  margin: 18px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.account-fact {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.account-fact dt {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.account-fact dd {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+.account-edit {
+  margin-top: 20px;
+  align-self: flex-start;
+}
+
+/* Honest empty state for the overview card */
+.home-overview {
+  min-height: 180px;
+}
+
+.home-empty {
+  margin-top: 18px;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.home-empty-sub {
+  margin: 6px 0 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* Live overview figures (real totals from the transactions API) */
+.home-overview-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.home-overview-value.is-income {
+  color: var(--success);
+}
+
+.home-overview-value.is-expense {
+  color: var(--danger);
+}
+
+.home-overview-note {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.home-overview-loading {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.home-skeleton-row {
+  height: 18px;
+  border-radius: 6px;
+}
+
 .home-grid {
   display: grid;
   gap: 16px;
@@ -717,5 +806,14 @@
       'ai       chart   chart'
       'exchange chart   chart'
       'exchange expense monthly';
+  }
+
+  .home-cards {
+    grid-template-columns: 1.05fr 1fr;
+    align-items: start;
+  }
+
+  .home-cards .ai-card {
+    grid-row: span 2;
   }
 }

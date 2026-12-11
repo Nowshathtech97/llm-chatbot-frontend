@@ -1,0 +1,209 @@
+/* =========================================================
+   CashFlow AI — Onboarding (account type selection)
+   ========================================================= */
+
+.app-loading {
+  flex: 1;
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 40px 20px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.onboarding-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px calc(28px + env(safe-area-inset-bottom));
+  background: var(--bg-primary);
+}
+
+.onboarding-card {
+  width: 100%;
+  max-width: 640px;
+  padding: 28px;
+  gap: 0;
+}
+
+.onboarding-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.onboarding-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.onboarding-logout {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 550;
+  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+.onboarding-logout:hover {
+  color: var(--text-primary);
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+.onboarding-title {
+  margin-top: 22px;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.onboarding-sub {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* -------- Account type options -------- */
+
+.type-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.type-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 18px 18px 20px;
+  text-align: left;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-primary);
+  transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.type-option:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+.type-option.is-selected {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  box-shadow: var(--ring);
+}
+
+.type-option-check {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  color: var(--accent-contrast);
+}
+
+.type-option.is-selected .type-option-check {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.type-option-label {
+  font-size: 17px;
+  font-weight: 700;
+  padding-right: 32px;
+}
+
+.type-option-tagline {
+  font-size: 13.5px;
+  font-weight: 550;
+  color: var(--accent);
+}
+
+.type-option-desc {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+/* -------- Currency -------- */
+
+.currency-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.currency-field-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.currency-field select {
+  height: 48px;
+  padding: 0 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.currency-field select:focus {
+  border-color: var(--border-focus);
+  box-shadow: var(--ring);
+}
+
+.onboarding-error {
+  margin-top: 16px;
+  font-size: 13.5px;
+  color: var(--danger);
+}
+
+.onboarding-submit {
+  width: 100%;
+  margin-top: 24px;
+  height: 50px;
+  gap: 10px;
+}
+
+/* -------- Responsive -------- */
+
+@media (min-width: 640px) {
+  .onboarding-card {
+    padding: 34px;
+  }
+
+  .type-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

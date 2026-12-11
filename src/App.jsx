@@ -1,14 +1,27 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
 
+import OnboardingGate from './components/OnboardingGate';
 import ProtectedRoute from './components/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
+import { FinancialProfileProvider } from './context/FinancialProfileContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
 import Dashboard from './pages/Dashboard';
 import Home from './pages/Home';
 import Login from './pages/Login';
+import Onboarding from './pages/Onboarding';
 import Register from './pages/Register';
 import Settings from './pages/Settings';
+import Transactions from './pages/Transactions';
+
+// Makes the financial profile available to onboarding and every gated page.
+function FinancialProfileLayout() {
+  return (
+    <FinancialProfileProvider>
+      <Outlet />
+    </FinancialProfileProvider>
+  );
+}
 
 export default function App() {
   return (
@@ -21,9 +34,17 @@ export default function App() {
               <Route path="/register" element={<Register />} />
 
               <Route element={<ProtectedRoute />}>
-                <Route path="/" element={<Home />} />
-                <Route path="/chat" element={<Dashboard />} />
-                <Route path="/settings" element={<Settings />} />
+                <Route element={<FinancialProfileLayout />}>
+                  <Route path="/onboarding" element={<Onboarding />} />
+
+                  {/* Pages that require a completed financial profile. */}
+                  <Route element={<OnboardingGate />}>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/transactions" element={<Transactions />} />
+                    <Route path="/chat" element={<Dashboard />} />
+                    <Route path="/settings" element={<Settings />} />
+                  </Route>
+                </Route>
               </Route>
 
               <Route path="*" element={<Navigate to="/" replace />} />
