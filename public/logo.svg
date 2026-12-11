@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="CashFlow AI">
+  <defs>
+    <linearGradient id="cfBrand" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D6B878" />
+      <stop offset="45%" stop-color="#C9A45F" />
+      <stop offset="72%" stop-color="#10A37F" />
+      <stop offset="100%" stop-color="#0D8A6B" />
+    </linearGradient>
+    <linearGradient id="cfGrowth" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#0D8A6B" />
+      <stop offset="100%" stop-color="#16A078" />
+    </linearGradient>
+    <linearGradient id="cfGold" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E8D4A6" />
+      <stop offset="100%" stop-color="#D6B878" />
+    </linearGradient>
+  </defs>
+
+  <path d="M31.5 11.2 A15 15 0 1 0 31.5 36.8" fill="none" stroke="url(#cfBrand)" stroke-width="6.2" stroke-linecap="round" />
+  <rect x="19" y="29" width="3" height="5" rx="1.5" fill="url(#cfGrowth)" />
+  <rect x="23.5" y="25.5" width="3" height="8.5" rx="1.5" fill="url(#cfGrowth)" />
+  <rect x="27.5" y="22" width="3" height="12" rx="1.5" fill="url(#cfGrowth)" />
+  <path d="M17.5 31.5 C 21.5 30.5, 26 26, 29 18" fill="none" stroke="url(#cfGold)" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M32 15.5 L30.1 19.7 L27.5 16.1 Z" fill="url(#cfGold)" />
+</svg>

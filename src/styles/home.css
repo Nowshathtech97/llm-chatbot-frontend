@@ -1,0 +1,721 @@
+/* =========================================================
+   CashFlow AI — Dashboard home
+   Greeting bar, stat cards, AI assistant card, sales chart,
+   exchange and expense widgets (mobile-first).
+   ========================================================= */
+
+.home-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-secondary);
+}
+
+/* -------- Top bar (search + tools) -------- */
+
+.home-topbar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  padding-top: calc(12px + env(safe-area-inset-top));
+}
+
+.home-search {
+  position: relative;
+  flex: 1;
+  max-width: 520px;
+  display: flex;
+  align-items: center;
+}
+
+.home-search .search-icon {
+  position: absolute;
+  left: 16px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.home-search input {
+  width: 100%;
+  height: 46px;
+  padding: 0 16px 0 44px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.home-search input::placeholder {
+  color: var(--text-muted);
+}
+
+.home-search input:focus {
+  border-color: var(--border-focus);
+  box-shadow: var(--ring);
+}
+
+.home-topbar-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* -------- Scroll region -------- */
+
+.home-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 16px calc(28px + env(safe-area-inset-bottom));
+}
+
+.home-inner {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* -------- Greeting -------- */
+
+.home-greeting {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 6px 0 20px;
+}
+
+.home-greeting h1 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.home-greeting p {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  font-weight: 550;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.date-pill:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+.date-pill .date-sep {
+  color: var(--text-muted);
+}
+
+.date-pill .date-mode {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* -------- Card base -------- */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
+  animation: cf-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-head .card-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.card-head .card-tools {
+  margin-left: auto;
+  display: inline-flex;
+  gap: 6px;
+}
+
+.card-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.soft-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+.soft-btn:hover {
+  color: var(--text-primary);
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+/* -------- Grid layout -------- */
+
+.home-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    'ai'
+    'revenue'
+    'profit'
+    'chart'
+    'exchange'
+    'expense'
+    'monthly';
+}
+
+.grid-ai {
+  grid-area: ai;
+}
+.grid-revenue {
+  grid-area: revenue;
+}
+.grid-profit {
+  grid-area: profit;
+}
+.grid-chart {
+  grid-area: chart;
+}
+.grid-exchange {
+  grid-area: exchange;
+}
+.grid-expense {
+  grid-area: expense;
+}
+.grid-monthly {
+  grid-area: monthly;
+}
+
+/* -------- AI assistant card -------- */
+
+.ai-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(158deg, #17142b 0%, #241b4d 52%, #3a2b7a 100%);
+  border: 1px solid var(--violet-border);
+  color: #ffffff;
+}
+
+.ai-card::before {
+  content: '';
+  position: absolute;
+  right: -60px;
+  top: -80px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(139, 124, 248, 0.45),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.ai-card .card-icon {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #cdb9ff;
+}
+
+.ai-card .card-title {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.ai-card .soft-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.ai-card .soft-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.ai-headline {
+  margin-top: 22px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.ai-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.ai-chip {
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  font-weight: 550;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.ai-chip:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ai-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 6px 6px 6px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ai-input input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 16px;
+  outline: none;
+}
+
+.ai-input input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.ai-send {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: var(--violet);
+  color: #ffffff;
+  transition: background 0.16s ease, transform 0.14s ease;
+}
+
+.ai-send:hover {
+  background: var(--violet-hover);
+}
+
+.ai-send:active {
+  transform: scale(0.94);
+}
+
+/* -------- Stat cards -------- */
+
+.stat-value-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.stat-value {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.badge.up {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.badge.down {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.stat-sub {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* -------- Sales chart -------- */
+
+.chart-card {
+  padding-bottom: 10px;
+}
+
+.chart-wrap {
+  position: relative;
+  margin-top: 16px;
+}
+
+.chart-svg {
+  width: 100%;
+  height: 240px;
+  display: block;
+  overflow: visible;
+}
+
+.chart-grid-line {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.chart-axis-label {
+  fill: var(--text-muted);
+  font-size: 11px;
+}
+
+.chart-line {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chart-line.primary {
+  stroke: var(--accent);
+}
+
+.chart-line.secondary {
+  stroke: var(--violet);
+}
+
+.chart-hover-line {
+  stroke: rgba(255, 255, 255, 0.3);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.chart-dot {
+  stroke: #0b0d12;
+  stroke-width: 2;
+}
+
+.chart-tooltip {
+  position: absolute;
+  top: 8px;
+  transform: translateX(-50%);
+  min-width: 148px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: rgba(18, 21, 29, 0.96);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+}
+
+.chart-tooltip-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.chart-tooltip-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.chart-tooltip-row + .chart-tooltip-row {
+  margin-top: 5px;
+}
+
+.chart-tooltip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.chart-tooltip-value {
+  margin-left: auto;
+  font-weight: 650;
+  color: var(--text-primary);
+}
+
+.chart-legend {
+  display: flex;
+  gap: 18px;
+  margin-top: 6px;
+  padding-left: 2px;
+}
+
+.chart-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.chart-legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+
+/* -------- Exchange card -------- */
+
+.exchange-balance {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.exchange-balance-main {
+  min-width: 0;
+}
+
+.exchange-amount {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.exchange-label {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.exchange-spark {
+  flex-shrink: 0;
+}
+
+.exchange-list {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.exchange-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+}
+
+.exchange-row + .exchange-row {
+  border-top: 1px solid var(--border);
+}
+
+.cur-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--surface-hover);
+}
+
+.cur-badge.usd {
+  background: linear-gradient(135deg, #3b82f6, #1e40af);
+}
+
+.cur-badge.eur {
+  background: linear-gradient(135deg, #6366f1, #4338ca);
+}
+
+.exchange-cur {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.exchange-cur svg {
+  color: var(--text-muted);
+}
+
+.exchange-value {
+  margin-left: auto;
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--text-primary);
+}
+
+/* -------- Expense breakdown -------- */
+
+.expense-body {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.expense-donut {
+  position: relative;
+  width: 128px;
+  height: 128px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--accent) 0 46%,
+    var(--violet) 46% 74%,
+    #38bdf8 74% 100%
+  );
+}
+
+.expense-donut::after {
+  content: '';
+  position: absolute;
+  inset: 26%;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+}
+
+.expense-legend {
+  flex: 1;
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.expense-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.expense-legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.expense-legend-value {
+  margin-left: auto;
+  font-weight: 650;
+  color: var(--text-primary);
+}
+
+/* -------- Monthly card -------- */
+
+.monthly-value {
+  margin-top: 18px;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+/* -------- Responsive -------- */
+
+@media (min-width: 1024px) {
+  .home-topbar {
+    padding: 16px 24px;
+    padding-top: 18px;
+  }
+
+  .home-scroll {
+    padding: 0 24px 32px;
+  }
+
+  .home-greeting h1 {
+    font-size: 30px;
+  }
+
+  .home-grid {
+    grid-template-columns: 1.02fr 1fr 1fr;
+    grid-template-areas:
+      'ai       revenue profit'
+      'ai       chart   chart'
+      'exchange chart   chart'
+      'exchange expense monthly';
+  }
+}

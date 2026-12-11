@@ -1,0 +1,235 @@
+import { NavLink } from 'react-router-dom';
+import {
+  Home,
+  MessageSquare,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Plus,
+  Search,
+  Settings as SettingsIcon,
+  X,
+} from 'lucide-react';
+
+import { APP_NAME } from '../utils/constants';
+import ConversationItem from './ConversationItem';
+import Logo from './Logo';
+import { Spinner } from './LoadingIndicator';
+import UserMenu from './UserMenu';
+
+const CREDIT_PERCENT = 70;
+const RING_RADIUS = 18;
+const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+
+const NAV_ITEMS = [
+  { to: '/', label: 'Dashboard', icon: Home, end: true },
+  { to: '/chat', label: 'Chat', icon: MessageSquare, end: false },
+  { to: '/settings', label: 'Settings', icon: SettingsIcon, end: false },
+];
+
+function CreditsCard() {
+  const dash = (CREDIT_PERCENT / 100) * RING_CIRCUMFERENCE;
+
+  return (
+    <div className="credits-card">
+      <div className="credits-ring" aria-hidden="true">
+        <svg width="46" height="46" viewBox="0 0 46 46">
+          <circle
+            cx="23"
+            cy="23"
+            r={RING_RADIUS}
+            fill="none"
+            stroke="var(--surface-2)"
+            strokeWidth="4"
+          />
+          <circle
+            cx="23"
+            cy="23"
+            r={RING_RADIUS}
+            fill="none"
+            stroke="var(--accent)"
+            strokeWidth="4"
+            strokeLinecap="round"
+            strokeDasharray={`${dash} ${RING_CIRCUMFERENCE}`}
+          />
+        </svg>
+        <span className="credits-ring-value">{CREDIT_PERCENT}%</span>
+      </div>
+      <div className="credits-text">
+        <span className="credits-title">2,800 credits left</span>
+        <span className="credits-sub">
+          We aren&apos;t enforcing AI limits for Full seats yet.
+        </span>
+      </div>
+    </div>
+  );
+}
+
+export default function Sidebar({
+  collapsed,
+  onToggleCollapse,
+  showConversations = true,
+  conversations = [],
+  groups = [],
+  activeId,
+  onSelectConversation,
+  onDeleteConversation,
+  onNewChat,
+  loading,
+  loadingMore,
+  error,
+  onRetry,
+  hasMore,
+  onLoadMore,
+  search = '',
+  onSearchChange,
+  user,
+  onLogout,
+  onCloseMobile,
+}) {
+  const isSearching = search.trim().length > 0;
+  const showSkeletons = loading && conversations.length === 0;
+  const showError = !loading && error && conversations.length === 0;
+  const showEmpty = !loading && !error && conversations.length === 0;
+
+  return (
+    <>
+      <button
+        type="button"
+        className="sidebar-overlay"
+        aria-label="Close menu"
+        tabIndex={-1}
+        onClick={onCloseMobile}
+      />
+
+      <aside className="sidebar" aria-label="Navigation">
+        <div className="sidebar-top">
+          <span className="sidebar-brand">
+            <Logo size={30} />
+            <span className="brand-name">{APP_NAME}</span>
+          </span>
+
+          <button
+            type="button"
+            className="icon-btn icon-btn-xs sidebar-close"
+            onClick={onCloseMobile}
+            aria-label="Close menu"
+          >
+            <X size={18} />
+          </button>
+
+          <button
+            type="button"
+            className="icon-btn icon-btn-xs sidebar-collapse-btn"
+            onClick={onToggleCollapse}
+            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          >
+            {collapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}
+          </button>
+        </div>
+
+        <nav className="sidebar-nav" aria-label="Primary">
+          {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={end}
+              onClick={onCloseMobile}
+              className={({ isActive }) => `nav-item ${isActive ? 'is-active' : ''}`}
+            >
+              <span className="nav-icon">
+                <Icon size={18} />
+              </span>
+              <span className="nav-label">{label}</span>
+            </NavLink>
+          ))}
+        </nav>
+
+        {showConversations ? (
+          <>
+            <div className="sidebar-newchat">
+              <button
+                type="button"
+                className="btn btn-primary new-chat-btn"
+                onClick={onNewChat}
+              >
+                <Plus size={17} />
+                <span className="new-chat-label">New chat</span>
+              </button>
+            </div>
+
+            <div className="sidebar-search">
+              <Search size={15} className="search-icon" />
+              <input
+                type="search"
+                value={search}
+                onChange={(event) => onSearchChange(event.target.value)}
+                placeholder="Search conversations"
+                aria-label="Search conversations"
+              />
+            </div>
+
+            <nav className="conversation-scroll" aria-label="Conversation history">
+              {showSkeletons ? (
+                Array.from({ length: 5 }).map((_, index) => (
+                  // eslint-disable-next-line react/no-array-index-key
+                  <div key={index} className="skeleton skeleton-conv" />
+                ))
+              ) : showError ? (
+                <div className="state-block" style={{ padding: '30px 16px' }}>
+                  <p>{error}</p>
+                  <button type="button" className="btn btn-ghost btn-sm" onClick={onRetry}>
+                    Retry
+                  </button>
+                </div>
+              ) : showEmpty ? (
+                <div className="state-block" style={{ padding: '30px 16px' }}>
+                  <p>
+                    {isSearching
+                      ? 'No conversations match your search.'
+                      : 'No conversations yet. Start a new chat to begin.'}
+                  </p>
+                </div>
+              ) : (
+                groups.map((group) => (
+                  <div className="conversation-group" key={group.key}>
+                    <div className="conversation-group-title">{group.label}</div>
+                    {group.items.map((conversation) => (
+                      <ConversationItem
+                        key={conversation.conversationId}
+                        conversation={conversation}
+                        active={conversation.conversationId === activeId}
+                        onSelect={onSelectConversation}
+                        onDelete={onDeleteConversation}
+                      />
+                    ))}
+                  </div>
+                ))
+              )}
+
+              {hasMore ? (
+                <div style={{ padding: '4px 0 10px' }}>
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm btn-block"
+                    onClick={onLoadMore}
+                    disabled={loadingMore}
+                  >
+                    {loadingMore ? <Spinner size={14} /> : null}
+                    {loadingMore ? 'Loading…' : 'Load more'}
+                  </button>
+                </div>
+              ) : null}
+            </nav>
+          </>
+        ) : (
+          <div style={{ flex: 1 }} />
+        )}
+
+        <CreditsCard />
+
+        <UserMenu user={user} onLogout={onLogout} onNavigate={onCloseMobile} />
+      </aside>
+    </>
+  );
+}
