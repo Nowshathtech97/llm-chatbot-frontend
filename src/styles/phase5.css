@@ -1,0 +1,500 @@
+/* =========================================================
+   CashFlow AI — Phase 5
+   Credit cards, loans, investments, business (invoices /
+   customers / bills / suppliers) and reminders. Reuses the
+   existing design tokens and utility classes; adds summary
+   stat grids, data tables, tab bars, panels, status badges,
+   utilisation bars and allocation legends.
+   ========================================================= */
+
+/* -------- Summary stat grid (mirrors .tx-stats / .an-grid) -------- */
+
+.p5-stats {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  margin-bottom: 16px;
+}
+
+.p5-stat {
+  padding: 16px;
+  gap: 10px;
+}
+
+.p5-stat .card-title {
+  font-size: 13px;
+}
+
+.p5-stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  word-break: break-word;
+  font-variant-numeric: tabular-nums;
+}
+
+.p5-stat-value.is-positive {
+  color: var(--accent);
+}
+
+.p5-stat-value.is-negative {
+  color: var(--danger);
+}
+
+.p5-stat-sub {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* -------- Section + toolbar -------- */
+
+.p5-section {
+  margin-bottom: 16px;
+}
+
+.p5-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.p5-toolbar h2,
+.p5-subhead {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.p5-subhead {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  margin: 0 0 10px;
+}
+
+.p5-muted {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.p5-error {
+  color: var(--danger);
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+
+/* -------- Tabs -------- */
+
+.p5-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  margin-bottom: 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  overflow-x: auto;
+}
+
+.p5-tab {
+  flex: 1;
+  min-width: 96px;
+  min-height: 42px;
+  padding: 8px 14px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: var(--radius-pill);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.p5-tab:hover {
+  color: var(--text-primary);
+}
+
+.p5-tab.is-active {
+  background: var(--violet);
+  color: var(--violet-contrast);
+  box-shadow: 0 6px 16px rgba(124, 108, 245, 0.32);
+}
+
+/* -------- Data table (grid based) -------- */
+
+.p5-table {
+  display: flex;
+  flex-direction: column;
+}
+
+.p5-table-head,
+.p5-row {
+  display: grid;
+  grid-template-columns: var(
+    --p5-cols,
+    repeat(auto-fit, minmax(130px, 1fr))
+  );
+  gap: 12px;
+  align-items: center;
+  padding: 12px 10px;
+}
+
+.p5-table-head {
+  font-size: 12px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.p5-row {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.16s ease;
+}
+
+.p5-row:last-child {
+  border-bottom: none;
+}
+
+.p5-row:hover {
+  background: var(--surface-hover);
+}
+
+.p5-cell {
+  min-width: 0;
+  font-size: 14px;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.p5-cell-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-weight: 550;
+}
+
+.p5-cell-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.p5-cell-muted {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.p5-col-amount {
+  text-align: right;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.p5-col-actions {
+  text-align: right;
+}
+
+.p5-actions {
+  display: inline-flex;
+  gap: 6px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.p5-actions-left {
+  justify-content: flex-start;
+}
+
+/* -------- Progress / utilisation bar -------- */
+
+.p5-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 90px;
+}
+
+.p5-progress {
+  position: relative;
+  height: 8px;
+  width: 100%;
+  background: var(--surface-2);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.p5-progress-bar {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  transition: width 0.4s ease;
+}
+
+.p5-progress-bar.is-warn {
+  background: var(--warning);
+}
+
+.p5-progress-bar.is-danger {
+  background: var(--danger);
+}
+
+.p5-progress-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* -------- Status badges -------- */
+
+.p5-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 650;
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.p5-badge.is-ok {
+  background: var(--success-soft);
+  color: var(--accent);
+}
+
+.p5-badge.is-warn {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.p5-badge.is-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.p5-badge.is-info {
+  background: var(--info-soft);
+  color: var(--info);
+}
+
+.p5-badge.is-muted {
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+
+/* -------- Panels + forms -------- */
+
+.p5-panel {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  margin-bottom: 14px;
+}
+
+.p5-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.p5-panel-head h3 {
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--text-primary);
+}
+
+.p5-grid-2 {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.p5-inline-form {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  align-items: end;
+}
+
+.p5-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.p5-list-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 2px;
+}
+
+.p5-list-row + .p5-list-row {
+  border-top: 1px solid var(--border);
+}
+
+.p5-list-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.p5-list-title {
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.p5-list-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.p5-list-amount {
+  font-size: 14.5px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* -------- Allocation legend -------- */
+
+.p5-allocation {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.p5-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.p5-legend-row {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 4px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.p5-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.p5-legend-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+
+.p5-legend-share {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.p5-legend-value {
+  font-weight: 650;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.p5-pie-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.p5-pie-chart {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+/* -------- Skeletons -------- */
+
+.p5-skeleton-row {
+  height: 52px;
+  margin-bottom: 10px;
+}
+
+/* -------- Responsive -------- */
+
+@media (max-width: 860px) {
+  .p5-table-head {
+    display: none;
+  }
+
+  .p5-table {
+    gap: 10px;
+    padding: 4px;
+  }
+
+  .p5-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+
+  .p5-col-amount,
+  .p5-col-actions {
+    text-align: left;
+  }
+
+  .p5-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 520px) {
+  .p5-grid-2,
+  .tx-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 768px) {
+  .p5-pie-wrap {
+    flex-direction: row;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .p5-pie-chart {
+    flex-shrink: 0;
+    max-width: 280px;
+    margin: 0;
+  }
+}

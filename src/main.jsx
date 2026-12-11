@@ -12,6 +12,7 @@ import './styles/home.css';
 import './styles/chat.css';
 import './styles/transactions.css';
 import './styles/analytics.css';
+import './styles/phase5.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

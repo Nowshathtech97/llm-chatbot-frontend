@@ -1,7 +1,11 @@
 import { NavLink } from 'react-router-dom';
 import {
   BarChart3,
+  Bell,
+  Briefcase,
+  CreditCard,
   Home,
+  Landmark,
   MessageSquare,
   PanelLeftClose,
   PanelLeftOpen,
@@ -9,6 +13,7 @@ import {
   Receipt,
   Search,
   Settings as SettingsIcon,
+  TrendingUp,
   X,
 } from 'lucide-react';
 
@@ -28,8 +33,17 @@ const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 const COMMON_NAV_ITEMS = [
   { to: '/analytics', label: 'Analytics', icon: BarChart3, end: false },
   { to: '/transactions', label: 'Transactions', icon: Receipt, end: false },
+  { to: '/credit-cards', label: 'Credit Cards', icon: CreditCard, end: false },
+  { to: '/loans', label: 'Loans', icon: Landmark, end: false },
+  { to: '/investments', label: 'Investments', icon: TrendingUp, end: false },
+  { to: '/reminders', label: 'Reminders', icon: Bell, end: false },
   { to: '/chat', label: 'Chat', icon: MessageSquare, end: false },
   { to: '/settings', label: 'Settings', icon: SettingsIcon, end: false },
+];
+
+// Business accounts get an extra section for sales, receivables and payables.
+const BUSINESS_NAV_ITEMS = [
+  { to: '/business', label: 'Business', icon: Briefcase, end: false },
 ];
 
 const NAV_BY_TYPE = {
@@ -39,6 +53,7 @@ const NAV_BY_TYPE = {
   ],
   [ACCOUNT_TYPES.BUSINESS]: [
     { to: '/', label: 'Business Dashboard', icon: Home, end: true },
+    ...BUSINESS_NAV_ITEMS,
     ...COMMON_NAV_ITEMS,
   ],
 };

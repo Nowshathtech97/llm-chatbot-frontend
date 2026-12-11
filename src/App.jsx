@@ -7,11 +7,16 @@ import { FinancialProfileProvider } from './context/FinancialProfileContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
 import Analytics from './pages/Analytics';
+import Business from './pages/Business';
+import CreditCards from './pages/CreditCards';
 import Dashboard from './pages/Dashboard';
 import Home from './pages/Home';
+import Investments from './pages/Investments';
+import Loans from './pages/Loans';
 import Login from './pages/Login';
 import Onboarding from './pages/Onboarding';
 import Register from './pages/Register';
+import Reminders from './pages/Reminders';
 import Settings from './pages/Settings';
 import Transactions from './pages/Transactions';
 
@@ -43,6 +48,11 @@ export default function App() {
                     <Route path="/" element={<Home />} />
                     <Route path="/analytics" element={<Analytics />} />
                     <Route path="/transactions" element={<Transactions />} />
+                    <Route path="/credit-cards" element={<CreditCards />} />
+                    <Route path="/loans" element={<Loans />} />
+                    <Route path="/investments" element={<Investments />} />
+                    <Route path="/business" element={<Business />} />
+                    <Route path="/reminders" element={<Reminders />} />
                     <Route path="/chat" element={<Dashboard />} />
                     <Route path="/settings" element={<Settings />} />
                   </Route>
