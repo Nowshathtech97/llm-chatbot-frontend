@@ -1,0 +1,365 @@
+/* =========================================================
+   CashFlow AI — Analytics dashboards
+   Personal / Business KPI cards, month-over-month comparison,
+   Recharts bar / line / pie charts, category breakdown and
+   recent transactions (mobile-first, responsive).
+   ========================================================= */
+
+.an-topbar-right {
+  margin-left: auto;
+}
+
+/* -------- Controls (date range + currency) -------- */
+
+.an-controls {
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.an-control-row {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  align-items: end;
+}
+
+.an-range-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+}
+
+.an-range-note svg {
+  flex-shrink: 0;
+}
+
+.an-error {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--danger);
+}
+
+/* -------- KPI grid -------- */
+
+.an-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  margin-bottom: 16px;
+}
+
+.an-section-head {
+  margin: 4px 0 12px;
+}
+
+.an-section-title {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.kpi-card {
+  padding: 16px;
+  gap: 10px;
+}
+
+.kpi-card .card-title {
+  font-size: 13px;
+}
+
+.kpi-value {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  word-break: break-word;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-value.is-income {
+  color: var(--accent);
+}
+
+.kpi-value.is-expense {
+  color: var(--danger);
+}
+
+.kpi-change {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.kpi-change.is-good {
+  color: var(--success);
+}
+
+.kpi-change.is-bad {
+  color: var(--danger);
+}
+
+.kpi-change.is-flat {
+  color: var(--text-muted);
+}
+
+.kpi-change-note {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.an-skeleton {
+  height: 132px;
+  border-radius: var(--radius-xl);
+}
+
+.an-footnote {
+  margin: -4px 0 18px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* -------- Charts -------- */
+
+.an-charts {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+  margin-bottom: 16px;
+}
+
+.an-chart-card {
+  padding: 16px;
+}
+
+.an-chart-wrap {
+  margin-top: 12px;
+}
+
+.an-chart-empty {
+  margin-top: 18px;
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* Pie chart + legend */
+
+.an-pie-wrap {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.an-pie-chart {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+.an-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.an-legend-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 4px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.an-legend-total strong {
+  font-size: 16px;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.an-legend-row {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 4px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.an-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.an-legend-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+
+.an-legend-share {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.an-legend-value {
+  font-weight: 650;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.an-income-breakdown {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.an-sub-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.an-legend-compact .an-legend-row {
+  padding: 6px 4px;
+}
+
+/* -------- Recent transactions -------- */
+
+.an-recent {
+  padding: 16px;
+}
+
+.an-recent .card-tools {
+  margin-left: auto;
+}
+
+.an-recent-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.an-recent-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 2px;
+}
+
+.an-recent-row + .an-recent-row {
+  border-top: 1px solid var(--border);
+}
+
+.an-recent-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.an-recent-icon.is-income {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.an-recent-icon.is-expense {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.an-recent-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.an-recent-desc {
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.an-recent-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.an-recent-amount {
+  font-size: 14.5px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.an-recent-amount.is-income {
+  color: var(--accent);
+}
+
+.an-recent-amount.is-expense {
+  color: var(--danger);
+}
+
+/* -------- Responsive: tablet & desktop -------- */
+
+@media (min-width: 768px) {
+  .an-controls {
+    padding: 18px;
+  }
+
+  .an-pie-wrap {
+    flex-direction: row;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .an-pie-chart {
+    flex-shrink: 0;
+    max-width: 300px;
+    margin: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .an-charts {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .an-chart-wide {
+    grid-column: 1 / -1;
+  }
+}

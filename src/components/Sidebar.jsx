@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import {
+  BarChart3,
   Home,
   MessageSquare,
   PanelLeftClose,
@@ -25,6 +26,7 @@ const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 // Shared navigation shown to every account type. Account-specific entries are
 // added per account type below as their pages ship.
 const COMMON_NAV_ITEMS = [
+  { to: '/analytics', label: 'Analytics', icon: BarChart3, end: false },
   { to: '/transactions', label: 'Transactions', icon: Receipt, end: false },
   { to: '/chat', label: 'Chat', icon: MessageSquare, end: false },
   { to: '/settings', label: 'Settings', icon: SettingsIcon, end: false },

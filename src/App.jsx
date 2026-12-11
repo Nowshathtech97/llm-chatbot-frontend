@@ -6,6 +6,7 @@ import { AuthProvider } from './context/AuthContext';
 import { FinancialProfileProvider } from './context/FinancialProfileContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
+import Analytics from './pages/Analytics';
 import Dashboard from './pages/Dashboard';
 import Home from './pages/Home';
 import Login from './pages/Login';
@@ -40,6 +41,7 @@ export default function App() {
                   {/* Pages that require a completed financial profile. */}
                   <Route element={<OnboardingGate />}>
                     <Route path="/" element={<Home />} />
+                    <Route path="/analytics" element={<Analytics />} />
                     <Route path="/transactions" element={<Transactions />} />
                     <Route path="/chat" element={<Dashboard />} />
                     <Route path="/settings" element={<Settings />} />
