@@ -9,6 +9,7 @@ import {
   MessageSquare,
   PanelLeftClose,
   PanelLeftOpen,
+  PiggyBank,
   Plus,
   Receipt,
   Search,
@@ -32,6 +33,7 @@ const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 // added per account type below as their pages ship.
 const COMMON_NAV_ITEMS = [
   { to: '/analytics', label: 'Analytics', icon: BarChart3, end: false },
+  { to: '/savings', label: 'Savings Planner', icon: PiggyBank, end: false },
   { to: '/transactions', label: 'Transactions', icon: Receipt, end: false },
   { to: '/credit-cards', label: 'Credit Cards', icon: CreditCard, end: false },
   { to: '/loans', label: 'Loans', icon: Landmark, end: false },

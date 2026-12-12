@@ -1,0 +1,26 @@
+.savings-page { min-width: 0; }
+.savings-page .page-topbar { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.savings-page h1 { margin:0; font-size:clamp(22px,3vw,30px); }
+.savings-page h2 { margin:2px 0 0; font-size:18px; }
+.savings-currency { margin-left:auto; display:grid; gap:5px; color:var(--text-muted); font-size:12px; }
+.savings-currency select { min-height:42px; min-width:180px; }
+.savings-intro { display:flex; align-items:flex-start; gap:14px; margin:16px 0; padding:18px; }
+.savings-intro p { margin:6px 0 0; color:var(--text-muted); max-width:780px; }
+.savings-intro-icon { display:grid; place-items:center; width:44px; height:44px; border-radius:13px; color:var(--accent); background:var(--surface-2); flex:none; }
+.savings-history-note { padding:14px 18px; margin:0 0 16px; border-left:3px solid var(--warning); }.savings-history-note.is-complete { border-left-color:var(--accent); }.savings-history-note strong { display:block; font-size:13px; }.savings-history-note p { margin:3px 0; color:var(--text-muted); font-size:12px; }.savings-history-note span { font-size:12px; font-weight:600; }
+.savings-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin:0 0 16px; }
+.savings-stat { padding:16px; display:grid; gap:4px; }.savings-stat span,.savings-goal-details span { color:var(--text-muted); font-size:12px; }.savings-stat strong { font-size:22px; overflow-wrap:anywhere; }
+.savings-form-card,.savings-goals-section { padding:18px; margin-bottom:16px; }
+.savings-section-title,.savings-goal-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.savings-section-title > svg { color:var(--accent); }
+.savings-form { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); align-items:end; gap:12px; margin-top:16px; }
+.savings-form label { display:grid; gap:5px; font-size:12px; color:var(--text-muted); }
+.savings-form input,.savings-currency select { width:100%; min-width:0; min-height:42px; padding:9px 11px; color:var(--text-primary); background:var(--surface-1); border:1px solid var(--border); border-radius:9px; }
+.savings-form-actions { display:flex; gap:8px; align-items:center; min-height:42px; }.savings-form-actions .btn { min-height:42px; display:inline-flex; gap:7px; align-items:center; }
+.savings-goals-section { padding:0; border:0; background:transparent; }.savings-goal-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr)); gap:12px; margin-top:12px; }
+.savings-goal { padding:16px; min-width:0; }.savings-goal h3 { margin:0 0 6px; font-size:16px; overflow-wrap:anywhere; }.savings-status { font-size:10px; font-weight:700; letter-spacing:.05em; }.status-on_track,.status-completed { color:var(--accent); }.status-off_track,.status-overdue { color:var(--danger); }.status-insufficient_history { color:var(--warning); }
+.savings-amounts { display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; margin-top:18px; }.savings-amounts strong { font-size:20px; }.savings-amounts span { color:var(--text-muted); font-size:12px; }
+.savings-progress { height:8px; overflow:hidden; border-radius:99px; background:var(--surface-2); margin:10px 0; }.savings-progress span { display:block; height:100%; border-radius:inherit; background:var(--accent); }
+.savings-goal-meta { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px; color:var(--text-muted); }.savings-goal-details { display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:10px; border-top:1px solid var(--border); margin-top:12px; padding-top:12px; }.savings-goal-details div { display:grid; gap:3px; min-width:0; }.savings-goal-details strong { font-size:12px; overflow-wrap:anywhere; }
+.savings-empty { padding:22px; color:var(--text-muted); display:flex; gap:12px; align-items:center; flex-wrap:wrap; }.savings-empty.is-error { color:var(--danger); }
+@media(max-width:480px) { .savings-page .page-topbar { align-items:flex-start; }.savings-currency { width:100%; margin-left:0; }.savings-currency select { width:100%; }.savings-intro { padding:14px; }.savings-form-card,.savings-goals-section { padding:14px; }.savings-form-actions { grid-column:1/-1; } }

@@ -18,6 +18,7 @@ import Onboarding from './pages/Onboarding';
 import Register from './pages/Register';
 import Reminders from './pages/Reminders';
 import Settings from './pages/Settings';
+import SavingsPlanner from './pages/SavingsPlanner';
 import Transactions from './pages/Transactions';
 
 // Makes the financial profile available to onboarding and every gated page.
@@ -47,6 +48,7 @@ export default function App() {
                   <Route element={<OnboardingGate />}>
                     <Route path="/" element={<Home />} />
                     <Route path="/analytics" element={<Analytics />} />
+                    <Route path="/savings" element={<SavingsPlanner />} />
                     <Route path="/transactions" element={<Transactions />} />
                     <Route path="/credit-cards" element={<CreditCards />} />
                     <Route path="/loans" element={<Loans />} />
