@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import {
   BarChart3,
@@ -24,6 +25,7 @@ import ConversationItem from './ConversationItem';
 import Logo from './Logo';
 import { Spinner } from './LoadingIndicator';
 import UserMenu from './UserMenu';
+import reminderService from '../services/reminderService';
 
 const CREDIT_PERCENT = 70;
 const RING_RADIUS = 18;
@@ -128,8 +130,19 @@ export default function Sidebar({
   const showEmpty = !loading && !error && conversations.length === 0;
 
   const { accountType } = useFinancialProfile();
+  const [unreadReminders, setUnreadReminders] = useState(0);
   const navItems = NAV_BY_TYPE[accountType] || DEFAULT_NAV_ITEMS;
   const accountMeta = accountType ? ACCOUNT_TYPE_META[accountType] : null;
+
+  useEffect(() => {
+    let active = true;
+    const refresh = () => reminderService.list().then((rows) => {
+      if (active) setUnreadReminders((rows || []).filter((item) => item.status === 'PENDING' && !item.read).length);
+    }).catch(() => { if (active) setUnreadReminders(0); });
+    refresh();
+    window.addEventListener('reminders:updated', refresh);
+    return () => { active = false; window.removeEventListener('reminders:updated', refresh); };
+  }, []);
 
   return (
     <>
@@ -188,6 +201,11 @@ export default function Sidebar({
                 <Icon size={18} />
               </span>
               <span className="nav-label">{label}</span>
+              {to === '/reminders' && unreadReminders > 0 ? (
+                <span className="p5-badge is-warn" aria-label={`${unreadReminders} unread reminders`}>
+                  {unreadReminders > 99 ? '99+' : unreadReminders}
+                </span>
+              ) : null}
             </NavLink>
           ))}
         </nav>

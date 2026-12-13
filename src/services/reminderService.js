@@ -20,9 +20,9 @@ const reminderService = {
    * GET /api/reminders — optionally filtered to a single status
    * (PENDING | COMPLETED | DISMISSED).
    */
-  async list(status) {
+  async list(status, category, due) {
     const { data } = await api.get('/api/reminders', {
-      params: clean({ status }),
+      params: clean({ status, category, due }),
     });
     return data;
   },
@@ -30,6 +30,21 @@ const reminderService = {
   /** GET /api/reminders/summary — pending total, overdue and due-soon. */
   async summary() {
     const { data } = await api.get('/api/reminders/summary');
+    return data;
+  },
+
+  async preferences() {
+    const { data } = await api.get('/api/reminders/preferences');
+    return data;
+  },
+
+  async savePreferences(preferences) {
+    const { data } = await api.put('/api/reminders/preferences', preferences);
+    return data;
+  },
+
+  async markRead(reminderId) {
+    const { data } = await api.patch(`/api/reminders/${reminderId}/read`);
     return data;
   },
 

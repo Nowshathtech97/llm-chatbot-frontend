@@ -27,10 +27,18 @@ const analyticsService = {
    * per-currency totals used by the currency switcher.
    */
   async overview({ currency, startDate, endDate, recentLimit } = {}) {
-    const { data } = await api.get('/api/analytics/overview', {
+    const { data } = await api.get('/api/reports/overview', {
       params: clean({ currency, startDate, endDate, recentLimit }),
     });
     return data;
+  },
+
+  async exportCsv({ currency, startDate, endDate } = {}) {
+    const response = await api.get('/api/reports/export.csv', {
+      params: clean({ currency, startDate, endDate }),
+      responseType: 'blob',
+    });
+    return response.data;
   },
 };
 

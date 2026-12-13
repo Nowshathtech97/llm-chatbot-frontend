@@ -6,6 +6,7 @@ import {
   BarChart3,
   Calendar,
   ChevronRight,
+  Download,
   Menu,
   Minus,
   PieChart as PieIcon,
@@ -72,7 +73,9 @@ const CATEGORY_PALETTE = [
 ];
 
 const RANGE_PRESETS = [
+  { value: 'this_week', label: 'This week' },
   { value: 'this_month', label: 'This month' },
+  { value: 'this_year', label: 'This year' },
   { value: 'last_3m', label: 'Last 3 months' },
   { value: 'last_6m', label: 'Last 6 months' },
   { value: 'last_12m', label: 'Last 12 months' },
@@ -106,8 +109,15 @@ function resolveRange(preset, customStart, customEnd) {
     return { startDate: customStart, endDate: customEnd };
   }
 
-  const months = PRESET_MONTHS[preset] ?? 6;
   const today = new Date();
+  if (preset === 'this_week') {
+    const start = new Date(today);
+    start.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+    return { startDate: isoDate(start), endDate: isoDate(today) };
+  }
+  if (preset === 'this_year') return { startDate: `${today.getFullYear()}-01-01`, endDate: isoDate(today) };
+
+  const months = PRESET_MONTHS[preset] ?? 6;
   const start = new Date(today.getFullYear(), today.getMonth() - (months - 1), 1);
   return { startDate: isoDate(start), endDate: isoDate(today) };
 }
@@ -230,6 +240,23 @@ export default function Analytics() {
     }
   }, [currency, range]);
 
+  const downloadReport = async () => {
+    if (!range || range.startDate > range.endDate) return;
+    try {
+      const file = await analyticsService.exportCsv({ currency, ...range });
+      const url = URL.createObjectURL(file);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `cashflow-report-${range.startDate}-to-${range.endDate}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    } catch (exportError) {
+      setError(getErrorMessage(exportError, 'Could not export this report.'));
+    }
+  };
+
   useEffect(() => {
     loadOverview();
   }, [loadOverview]);
@@ -250,14 +277,11 @@ export default function Analytics() {
   const incomeByCategory = data?.incomeByCategory || [];
   const recentTransactions = data?.recentTransactions || [];
   const availableCurrencies = data?.availableCurrencies || [];
+  const modules = data?.moduleReports;
 
-  // Currency options: everything the user holds, plus the active profile one.
-  const currencyOptions = useMemo(() => {
-    const codes = new Set(availableCurrencies.map((item) => item.currency));
-    if (activeCurrency) codes.add(activeCurrency);
-    if (profileCurrency) codes.add(profileCurrency);
-    return CURRENCIES.filter((item) => codes.has(item.code));
-  }, [availableCurrencies, activeCurrency, profileCurrency]);
+  // Module balances can exist without a transaction in that currency, so all
+  // supported currencies must remain selectable in report filters.
+  const currencyOptions = CURRENCIES;
 
   const otherCurrencies = availableCurrencies.filter(
     (item) => item.currency !== activeCurrency
@@ -406,6 +430,10 @@ export default function Analytics() {
                     ))}
                   </select>
                 </div>
+                <button type="button" className="btn btn-secondary" onClick={downloadReport}
+                  disabled={!range || loading} aria-label="Export report as CSV">
+                  <Download size={16} /> Export CSV
+                </button>
               </div>
 
               {rangeError ? (
@@ -542,6 +570,13 @@ export default function Analytics() {
                     </>
                   )}
                 </div>
+
+                {totals && data?.previousPeriodTotals ? (
+                  <section className="card" aria-label="Selected period comparison">
+                    <div className="card-head"><span className="card-title">Selected period vs previous equal-length period</span></div>
+                    <p>{incomeLabel}: {formatMoney(totals.totalIncome, activeCurrency)} vs {formatMoney(data.previousPeriodTotals.totalIncome, activeCurrency)} · Expenses: {formatMoney(totals.totalExpense, activeCurrency)} vs {formatMoney(data.previousPeriodTotals.totalExpense, activeCurrency)} · Net cash flow: {formatMoney(totals.netCashFlow, activeCurrency)} vs {formatMoney(data.previousPeriodTotals.netCashFlow, activeCurrency)}</p>
+                  </section>
+                ) : null}
 
                 {!isBusiness ? (
                   <p className="an-footnote">
@@ -758,6 +793,21 @@ export default function Analytics() {
                     ) : null}
                   </section>
                 </div>
+
+                {modules ? (
+                  <section className="an-grid">
+                    <article className="card"><div className="card-head"><span className="card-title">Credit cards</span></div>
+                      {modules.cards?.length ? modules.cards.map((c) => <p key={c.cardId}>{c.cardName} · spend {formatMoney(c.periodSpend,c.currency)} · refunds {formatMoney(c.periodRefunds,c.currency)} · payments {formatMoney(c.periodPayments,c.currency)} · balance {formatMoney(c.outstanding,c.currency)} · utilization {c.utilizationPercent}%</p>) : <p>No card data.</p>}
+                    </article>
+                    <article className="card"><div className="card-head"><span className="card-title">Loans</span></div>
+                      {modules.loans?.length ? modules.loans.map((l) => <p key={l.loanId}>{l.loanName} · principal {formatMoney(l.outstandingPrincipal,l.currency)} · payments {formatMoney(l.periodPayments,l.currency)} (principal {formatMoney(l.periodPrincipal,l.currency)}, interest {formatMoney(l.periodInterest,l.currency)}) · installments left {l.remainingInstallments}</p>) : <p>No loan data.</p>}
+                    </article>
+                    <article className="card"><div className="card-head"><span className="card-title">Investments</span></div>
+                      {modules.investments?.length ? modules.investments.map((i) => <p key={i.investmentId}>{i.name} · contributions {formatMoney(i.contributions,i.currency)} · manual value {i.currentManualValuation == null ? 'Unavailable' : formatMoney(i.currentManualValuation,i.currency)} · realized P/L {formatMoney(i.realizedProfitLoss,i.currency)} · unrealized P/L {i.unrealizedProfitLoss == null ? 'Unavailable' : formatMoney(i.unrealizedProfitLoss,i.currency)}</p>) : <p>No investment data.</p>}
+                    </article>
+                    {isBusiness && modules.business ? <article className="card"><div className="card-head"><span className="card-title">Business</span></div><p>Revenue {formatMoney(modules.business.revenue,activeCurrency)} · receivables {formatMoney(modules.business.receivables,activeCurrency)} · payables {formatMoney(modules.business.payables,activeCurrency)} · overdue {formatMoney(modules.business.overdueInvoices,activeCurrency)}</p><p>Paid invoices {formatMoney(modules.business.paidInvoices,activeCurrency)} · unpaid invoices {formatMoney(modules.business.unpaidInvoices,activeCurrency)}</p></article> : null}
+                  </section>
+                ) : null}
 
                 {/* Recent transactions */}
                 <section className="card an-recent">

@@ -1,12 +1,12 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Bell,
   BellRing,
   CalendarClock,
   Check,
+  Settings,
   Menu,
   RefreshCw,
-  Trash2,
   X,
 } from 'lucide-react';
 
@@ -26,6 +26,7 @@ const FILTERS = [
   { value: 'COMPLETED', label: 'Completed' },
   { value: 'DISMISSED', label: 'Dismissed' },
 ];
+const CATEGORIES = ['', 'CREDIT_CARD', 'LOAN', 'INVOICE', 'BILL', 'SAVINGS_GOAL', 'INVESTMENT'];
 
 const cx = (...parts) => parts.filter(Boolean).join(' ');
 
@@ -60,13 +61,21 @@ function dueLabel(reminder) {
 
 export default function Reminders() {
   const { user, logout } = useAuth();
-  const { currency } = useFinancialProfile();
+  const { currency, accountType } = useFinancialProfile();
   const toast = useToast();
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
 
   const [status, setStatus] = useState('');
+  const [category, setCategory] = useState('');
+  const [due, setDue] = useState('');
+  const [preferences, setPreferences] = useState(null);
+  const [savedPreferences, setSavedPreferences] = useState(null);
+  const [preferencesLoading, setPreferencesLoading] = useState(true);
+  const [preferencesError, setPreferencesError] = useState(null);
+  const [savingPreferences, setSavingPreferences] = useState(false);
+  const savingPreferencesRef = useRef(false);
   const [summary, setSummary] = useState(null);
   const [reminders, setReminders] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -84,7 +93,7 @@ export default function Reminders() {
     try {
       const [summaryData, listData] = await Promise.all([
         reminderService.summary(),
-        reminderService.list(status || undefined),
+        reminderService.list(status || undefined, category || undefined, due || undefined),
       ]);
       setSummary(summaryData);
       setReminders(listData || []);
@@ -95,11 +104,47 @@ export default function Reminders() {
     } finally {
       setLoading(false);
     }
-  }, [status]);
+  }, [status, category, due]);
 
   useEffect(() => {
     load();
   }, [load]);
+
+  const loadPreferences = useCallback(async () => {
+    setPreferencesLoading(true);
+    setPreferencesError(null);
+    try {
+      const loaded = await reminderService.preferences();
+      setPreferences(loaded);
+      setSavedPreferences(loaded);
+    } catch (err) {
+      setPreferences(null);
+      setPreferencesError(getErrorMessage(err, 'Could not load reminder preferences.'));
+    } finally {
+      setPreferencesLoading(false);
+    }
+  }, []);
+
+  useEffect(() => { loadPreferences(); }, [loadPreferences]);
+
+  async function updatePreference(key, value) {
+    if (savingPreferencesRef.current || !preferences || !savedPreferences) return;
+    const next = { ...preferences, [key]: value };
+    setPreferences(next);
+    savingPreferencesRef.current = true;
+    setSavingPreferences(true);
+    try {
+      const saved = await reminderService.savePreferences(next);
+      setPreferences(saved);
+      setSavedPreferences(saved);
+    } catch (err) {
+      setPreferences(savedPreferences);
+      toast.error(getErrorMessage(err, 'Could not save reminder preferences. Your previous settings were restored.'));
+    } finally {
+      savingPreferencesRef.current = false;
+      setSavingPreferences(false);
+    }
+  }
 
   async function handleGenerate() {
     setGenerating(true);
@@ -110,6 +155,7 @@ export default function Reminders() {
           ? `${created.length} reminder${created.length > 1 ? 's' : ''} generated.`
           : 'Your reminders are already up to date.'
       );
+      window.dispatchEvent(new Event('reminders:updated'));
       load();
     } catch (err) {
       toast.error(getErrorMessage(err, 'Could not generate reminders.'));
@@ -123,8 +169,10 @@ export default function Reminders() {
     try {
       if (action === 'complete') await reminderService.complete(reminder.reminderId);
       else if (action === 'dismiss') await reminderService.dismiss(reminder.reminderId);
-      else await reminderService.remove(reminder.reminderId);
+      else if (action === 'read') await reminderService.markRead(reminder.reminderId);
+      else await reminderService.dismiss(reminder.reminderId);
       toast.success(message);
+      window.dispatchEvent(new Event('reminders:updated'));
       load();
     } catch (err) {
       toast.error(getErrorMessage(err, 'Could not update the reminder.'));
@@ -238,6 +286,32 @@ export default function Reminders() {
               ))}
             </div>
 
+            <div className="card p5-section" style={{ padding: 16, marginBottom: 16 }}>
+              <div className="card-head"><Settings size={17} /><span className="card-title">Reminder preferences</span>{savingPreferences ? <span className="p5-badge is-info">Saving…</span> : null}</div>
+              {preferencesLoading ? <div className="state-block"><Spinner size={16} /> Loading reminder preferences…</div>
+                : preferencesError ? <div className="state-block"><p>{preferencesError}</p><button type="button" className="btn btn-ghost btn-sm" onClick={loadPreferences}>Retry</button></div>
+                : preferences ? <div className="p5-tabs" aria-label="Reminder preferences">
+                {[["creditCards", "Credit cards"], ["loans", "Loans"], ["business", "Business"], ["savingsGoals", "Savings goals"], ["investments", "Investments"]].map(([key, label]) => <label key={key} className="p5-tab">
+                  <input type="checkbox" checked={Boolean(preferences[key])} disabled={savingPreferences || (key === 'business' && accountType !== 'BUSINESS')} onChange={(event) => updatePreference(key, event.target.checked)} /> {label}
+                </label>)}
+                <label className="p5-tab">Lead time
+                  <input type="number" min="0" max="90" value={preferences.leadTimeDays} disabled={savingPreferences}
+                    onChange={(event) => setPreferences({ ...preferences, leadTimeDays: event.target.value })}
+                    onBlur={() => updatePreference('leadTimeDays', Math.max(0, Math.min(90, Number(preferences.leadTimeDays) || 0)))} /> days
+                </label>
+              </div> : null}
+            </div>
+
+            <div className="p5-tabs" aria-label="Reminder category and due date filters">
+              <select aria-label="Filter by category" value={category} onChange={(event) => setCategory(event.target.value)}>
+                {CATEGORIES.map((value) => <option key={value || 'all'} value={value}>{value ? titleCase(value) : 'All categories'}</option>)}
+              </select>
+              <select aria-label="Filter by due date" value={due} onChange={(event) => setDue(event.target.value)}>
+                <option value="">Any due date</option><option value="active">Active</option>
+                <option value="upcoming">Upcoming / due today</option><option value="overdue">Overdue</option>
+              </select>
+            </div>
+
             <section className="card p5-section">
               {loading ? (
                 <div className="p5-list" style={{ padding: 8 }}>
@@ -264,8 +338,7 @@ export default function Reminders() {
                   </span>
                   <h3>No reminders{status ? ' in this view' : ' yet'}</h3>
                   <p>
-                    Generate reminders to scan your credit cards, loans, invoices, bills
-                    and holdings.
+                    Generate reminders to scan enabled modules, including available savings goals.
                   </p>
                   <button
                     type="button"
@@ -308,6 +381,9 @@ export default function Reminders() {
                       <span className="p5-actions">
                         {reminder.status === 'PENDING' ? (
                           <>
+                            {!reminder.read ? <button type="button" className="icon-btn icon-btn-xs"
+                              onClick={() => runAction(reminder, 'read', 'Reminder marked as read.')}
+                              disabled={busyId === reminder.reminderId} aria-label="Mark read" title="Mark read"><Check size={15} /></button> : null}
                             <button
                               type="button"
                               className="icon-btn icon-btn-xs"
@@ -334,19 +410,6 @@ export default function Reminders() {
                             </button>
                           </>
                         ) : null}
-                        <button
-                          type="button"
-                          className="icon-btn icon-btn-xs tx-delete-btn"
-                          onClick={() => runAction(reminder, 'delete', 'Reminder deleted.')}
-                          disabled={busyId === reminder.reminderId}
-                          aria-label="Delete reminder"
-                        >
-                          {busyId === reminder.reminderId ? (
-                            <Spinner size={14} />
-                          ) : (
-                            <Trash2 size={15} />
-                          )}
-                        </button>
                       </span>
                     </li>
                   ))}
