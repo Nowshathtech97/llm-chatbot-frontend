@@ -33,4 +33,11 @@ export default defineConfig({
       },
     },
   },
+  // Vitest (jsdom) configuration — unit tests for utilities and services.
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    setupFiles: './src/test/setup.js',
+    css: false,
+  },
 });
