@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import {
   AlertTriangle,
+  BarChart3,
   Code2,
   GraduationCap,
   Lightbulb,
@@ -13,7 +14,7 @@ import ChatMessage from './ChatMessage';
 import Logo from './Logo';
 import { Spinner } from './LoadingIndicator';
 
-const PROMPT_ICONS = { Code2, GraduationCap, Lightbulb, ScrollText };
+const PROMPT_ICONS = { Code2, GraduationCap, Lightbulb, ScrollText, BarChart3 };
 
 function WelcomeScreen({ onSuggestion }) {
   return (

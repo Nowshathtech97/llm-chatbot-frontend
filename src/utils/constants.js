@@ -9,7 +9,7 @@ export const STORAGE_KEYS = {
 export const APP_NAME = 'CashFlow AI';
 export const APP_TAGLINE = 'Intelligence That Moves With You';
 export const APP_WELCOME_SUB =
-  'Your intelligent assistant, ready to help you think, create and solve problems.';
+  'Ask questions about your recorded cash flow, goals, credit, loans and investments.';
 
 // ---------------------------------------------------------------------------
 // Financial account types
@@ -104,27 +104,33 @@ export const DAY_GROUP_LABELS = {
 
 export const SUGGESTED_PROMPTS = [
   {
-    id: 'write-code',
-    icon: 'Code2',
-    title: 'Write Code',
-    text: 'Write clean, professional code for a task I describe.',
-  },
-  {
-    id: 'explain',
-    icon: 'GraduationCap',
-    title: 'Explain Concepts',
-    text: 'Explain a complex concept in simple, clear terms.',
-  },
-  {
-    id: 'ideas',
-    icon: 'Lightbulb',
-    title: 'Generate Ideas',
-    text: 'Generate creative ideas for my next project.',
-  },
-  {
-    id: 'summarize',
+    id: 'month-summary',
     icon: 'ScrollText',
-    title: 'Summarize Content',
-    text: 'Summarize a piece of content into key points.',
+    title: 'This month',
+    text: 'How much did I earn and spend this month, and how does it compare with last month?',
+  },
+  {
+    id: 'top-category',
+    icon: 'BarChart3',
+    title: 'Spending patterns',
+    text: 'Which category used the most of my money, and are there any unusual recorded expenses to review?',
+  },
+  {
+    id: 'savings-capacity',
+    icon: 'Lightbulb',
+    title: 'Savings plan',
+    text: 'How much can I realistically save based on my transaction history?',
+  },
+  {
+    id: 'upcoming-obligations',
+    icon: 'GraduationCap',
+    title: 'Upcoming payments',
+    text: 'What upcoming credit card bills and loan installments should I prepare for?',
+  },
+  {
+    id: 'overdue-invoices',
+    icon: 'ScrollText',
+    title: 'Business receivables',
+    text: 'If my account has business data, which invoices are overdue and how much is still receivable?',
   },
 ];
