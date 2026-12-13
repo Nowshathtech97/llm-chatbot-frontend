@@ -82,7 +82,7 @@ export default function SavingsPlanner() {
   const totalRemaining = goals.reduce((sum, goal) => sum + Number(goal.remainingAmount), 0);
 
   return (
-    <div className={`app-shell ${mobileOpen ? 'mobile-nav-open' : ''} ${collapsed ? 'sidebar-collapsed' : ''}`}>
+    <div className={`app-shell ${mobileOpen ? 'sidebar-open' : ''} ${collapsed ? 'sidebar-collapsed' : ''}`}>
       <Sidebar collapsed={collapsed} onToggleCollapse={() => setCollapsed((v) => !v)} showConversations={false}
         user={user} onLogout={logout} onCloseMobile={() => setMobileOpen(false)} />
       <main className="main-content savings-page">

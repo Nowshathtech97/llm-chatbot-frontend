@@ -1,0 +1,337 @@
+/* Shared responsive refinements for the existing CashFlow AI screens. */
+
+.app-shell,
+.main-area,
+.main-content,
+.home-main {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.main-content {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobile-menu-btn {
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+.page-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  min-height: var(--header-height);
+  padding: 8px 16px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+}
+
+.home-inner,
+.settings-inner,
+.message-list,
+.composer,
+.composer-foot {
+  min-width: 0;
+}
+
+.card,
+.p5-panel,
+.tx-filters,
+.tx-list-card,
+.an-controls,
+.an-chart-card,
+.an-recent {
+  min-width: 0;
+}
+
+.an-chart-wrap,
+.chart-wrap,
+.recharts-responsive-container,
+.recharts-wrapper {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.markdown .table-wrap,
+.code-block pre,
+.p5-tabs,
+.tx-pagination {
+  max-width: 100%;
+}
+
+.btn:focus-visible,
+.icon-btn:focus-visible,
+.nav-item:focus-visible,
+.p5-tab:focus-visible,
+.tx-type-option:focus-visible,
+.prompt-card:focus-visible,
+.ai-chip:focus-visible,
+.ai-send:focus-visible,
+.send-btn:focus-visible,
+.mobile-menu-btn:focus-visible {
+  outline: 3px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .home-topbar {
+    gap: 8px;
+    padding: 8px 12px;
+    padding-top: calc(8px + env(safe-area-inset-top));
+  }
+
+  .home-search {
+    min-width: 0;
+  }
+
+  .home-search input {
+    padding-right: 10px;
+  }
+
+  .home-scroll {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .home-inner {
+    width: 100%;
+  }
+
+  .home-greeting {
+    gap: 10px;
+    padding-bottom: 14px;
+  }
+
+  .home-greeting h1 {
+    font-size: clamp(21px, 6vw, 26px);
+    overflow-wrap: anywhere;
+  }
+
+  .home-topbar-right,
+  .header-actions {
+    gap: 6px;
+  }
+
+  .home-cards,
+  .home-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card,
+  .an-chart-card,
+  .an-controls,
+  .an-recent {
+    padding: 14px;
+  }
+
+  .tx-stats,
+  .an-grid,
+  .p5-stats,
+  .savings-summary {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+    gap: 10px;
+  }
+
+  .tx-stat-value,
+  .kpi-value,
+  .p5-stat-value {
+    font-size: clamp(19px, 5.5vw, 24px);
+    overflow-wrap: anywhere;
+  }
+
+  .an-control-row,
+  .tx-filter-row,
+  .savings-form,
+  .p5-inline-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .an-topbar-right,
+  .p5-toolbar > .btn,
+  .savings-section-title > .btn {
+    max-width: 100%;
+  }
+
+  .an-pie-wrap,
+  .p5-pie-wrap {
+    min-width: 0;
+  }
+
+  .an-pie-chart,
+  .p5-pie-chart {
+    max-width: min(100%, 290px);
+  }
+
+  .an-legend-row,
+  .p5-legend-row {
+    grid-template-columns: 10px minmax(0, 1fr) auto;
+    gap: 7px;
+  }
+
+  .an-legend-value,
+  .p5-legend-value {
+    grid-column: 2 / -1;
+    text-align: left;
+  }
+
+  .tx-table,
+  .p5-table {
+    min-width: 0;
+  }
+
+  .tx-row,
+  .p5-row {
+    min-width: 0;
+  }
+
+  .tx-actions,
+  .p5-actions {
+    gap: 8px;
+  }
+
+  .modal-overlay {
+    align-items: flex-start;
+    padding: max(10px, env(safe-area-inset-top)) 10px
+      max(10px, env(safe-area-inset-bottom));
+  }
+
+  .modal {
+    max-height: calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    border-radius: var(--radius-lg);
+  }
+
+  .modal-head,
+  .modal-body {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .modal-foot {
+    flex-wrap: wrap;
+  }
+
+  .tx-pagination {
+    align-items: flex-start;
+  }
+
+  .tx-page-buttons {
+    flex-wrap: wrap;
+  }
+
+  .p5-tabs {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .settings-row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+
+  .settings-row-value {
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .exchange-amount,
+  .monthly-value,
+  .stat-value {
+    font-size: clamp(20px, 6vw, 30px);
+    overflow-wrap: anywhere;
+  }
+
+  .chart-legend {
+    flex-wrap: wrap;
+    gap: 8px 14px;
+  }
+
+  .composer-wrap {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .message-row,
+  .msg-content {
+    min-width: 0;
+  }
+
+  .message-row.assistant .msg-content {
+    max-width: calc(100% - 39px);
+  }
+
+  .settings-profile {
+    min-width: 0;
+  }
+
+  .settings-profile > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .home-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .home-cards .ai-card {
+    grid-row: span 2;
+  }
+
+  .home-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      'ai ai'
+      'revenue profit'
+      'chart chart'
+      'exchange expense'
+      'monthly monthly';
+  }
+
+  .home-scroll {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mobile-menu-btn {
+    display: none;
+  }
+
+  .page-topbar {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+}
+
+@media (max-width: 359px) {
+  .home-topbar-right .btn,
+  .header-actions .btn {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .an-legend-row,
+  .p5-legend-row {
+    grid-template-columns: 9px minmax(0, 1fr);
+  }
+
+  .an-legend-share,
+  .p5-legend-share,
+  .an-legend-value,
+  .p5-legend-value {
+    grid-column: 2;
+  }
+}
