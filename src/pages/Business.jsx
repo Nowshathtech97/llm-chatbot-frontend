@@ -862,8 +862,21 @@ function BillForm({ open, bill, suppliers, defaultCurrency, onClose, onSaved }) 
 /* ------------------------------------------------------------------ */
 
 export default function Business() {
+  const { accountType, loading: profileLoading } = useFinancialProfile();
+
+  if (profileLoading) {
+    return <main className="page-content"><Spinner /></main>;
+  }
+  if (accountType !== ACCOUNT_TYPES.BUSINESS) {
+    return <Navigate to="/" replace />;
+  }
+
+  return <BusinessWorkspace />;
+}
+
+function BusinessWorkspace() {
   const { user, logout } = useAuth();
-  const { accountType, currency } = useFinancialProfile();
+  const { currency } = useFinancialProfile();
   const toast = useToast();
 
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -1046,10 +1059,6 @@ export default function Business() {
     } finally {
       setDeletingId(null);
     }
-  }
-
-  if (accountType && accountType !== ACCOUNT_TYPES.BUSINESS) {
-    return <Navigate to="/" replace />;
   }
 
   const currencyCode = currency || DEFAULT_CURRENCY;
